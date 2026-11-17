@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student ID Card</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 28px 16px; background: #eef0f4;
+      font-family: Arial, Helvetica, sans-serif; color: #090909;
+    }
+    .card {
+      width: min(100%, 420px); padding: 22px 24px 18px;
+      background: linear-gradient(145deg,#fff 0%,#fafafa 72%,#e9e9e9 100%);
+      border: 1px solid #dedede; border-radius: 14px;
+      box-shadow: 0 12px 34px #15152a18;
+    }
+    h1 {
+      color: #24105e; font-size: clamp(22px,5vw,29px); line-height: 1.2;
+      text-align: center; margin: 0 0 14px; padding-bottom: 9px;
+      border-bottom: 2px solid #392077; font-weight: 800;
+    }
+    .photo {
+      width: 188px; height: 188px; margin: 14px auto 12px;
+      border: 2px solid #24105e; border-radius: 50%; overflow: hidden;
+      background: #d9e5e9;
+    }
+    .photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 43%; }
+    .info { border-top: 1px solid #c9c9c9; margin-top: 8px; }
+    .row {
+      min-height: 49px; display: grid; grid-template-columns: 38px 1fr 1.45fr;
+      gap: 8px; align-items: center; border-bottom: 1px solid #d0d0d0;
+      padding: 7px 2px;
+    }
+    .row:last-child { border-bottom: 0; }
+    .icon { width: 29px; height: 29px; color: #25105f; }
+    .label { color: #21105b; font-size: 14px; font-weight: 700; }
+    .value { font-size: 13px; line-height: 1.35; }
+    .barcode { height: 55px; margin: 9px auto 5px; width: 80%; display: flex; align-items: stretch; justify-content: center; gap: 2px; overflow: hidden; }
+    .barcode i { display: block; background: #050505; height: 100%; flex: 0 0 auto; }
+    .valid { color: #21105b; text-align: center; font-weight: 700; font-size: 14px; margin: 7px 0 0; }
+    @media (max-width: 360px) {
+      .card { padding: 18px 15px 15px; }
+      .photo { width: 165px; height: 165px; }
+      .row { grid-template-columns: 32px .9fr 1.35fr; gap: 5px; }
+      .label { font-size: 12px; } .value { font-size: 11px; }
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #aaa; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>STUDENT ID CARD</h1>
+
+    <div class="photo">
+      <img src="assets/student-photo.jpg" alt="Student Photo">
+    </div>
+
+    <section class="info" aria-label="Student information">
+      <div class="row">
+        <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="16" cy="8" r="5"></circle><path d="M5 28c0-6.2 4.8-10 11-10s11 3.8 11 10z"></path>
+        </svg>
+        <span class="label">Name:</span><span class="value">Aryan Kelvin</span>
+      </div>
+      <div class="row">
+        <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3.5" width="26" height="25" rx="2"></rect><circle cx="11" cy="12" r="3"></circle><path d="M6.5 22c.6-3.1 2.1-4.7 4.5-4.7s3.9 1.6 4.5 4.7M19 10h6M19 15h6M19 20h6"></path>
+        </svg>
+        <span class="label">Roll No:</span><span class="value">23BCS1042</span>
+      </div>
+      <div class="row">
+        <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="m3 11 13-7 13 7-13 7zM8 14v9c5 4 11 4 16 0v-9M16 18v8"></path>
+        </svg>
+        <span class="label">Course:</span><span class="value">B.Sc. Computer Science</span>
+      </div>
+      <div class="row">
+        <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 12h26L16 4zM5 14h22M7 14v12M13 14v12M19 14v12M25 14v12M4 27h24M2 30h28"></path>
+        </svg>
+        <span class="label">College:</span><span class="value">Bright Future College</span>
+      </div>
+    </section>
+
+    <div class="barcode" id="barcode" role="img" aria-label="Student barcode"></div>
+    <p class="valid">Valid Student ID</p>
+  </main>
+  <script>
+    // Decorative barcode pattern for this sample card; it is not scannable identity data.
+    const pattern = "101101001110101011001101011101001011010110011101010110100111010101101001011101001011";
+    const barcode = document.getElementById("barcode");
+    [...pattern].forEach((bit, index) => {
+      const bar = document.createElement("i");
+      bar.style.width = bit === "1" ? (index % 7 === 0 ? "3px" : "2px") : "1px";
+      bar.style.opacity = bit === "1" ? "1" : "0";
+      barcode.appendChild(bar);
+    });
+  </script>
+</body>
+</html>
